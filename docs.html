@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seiche Docs</title>
+    <meta name="description" content="User guide for Seiche: projects, camera controls, materials, rendering, settings, keyboard shortcuts and the SeicheCLI renderer.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seicheacoustics.github.io/docs.html">
+    <meta property="og:title" content="Seiche Docs">
+    <meta property="og:description" content="User guide for Seiche, the open-source room acoustics simulator.">
+    <meta property="og:image" content="https://seicheacoustics.github.io/assets/Open-Graph-Image-Preview.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 60px;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #76cbff;
+        }
+
+        /* Docs Layout */
+        .docs-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 50px;
+            padding: 60px 0;
+        }
+
+        .toc {
+            position: sticky;
+            top: 130px;
+            align-self: start;
+        }
+
+        .toc h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .toc ol {
+            padding-left: 20px;
+        }
+
+        .toc a {
+            color: #34495e;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            color: #76cbff;
+        }
+
+        .docs-content {
+            min-width: 0;
+        }
+
+        .docs-content section {
+            scroll-margin-top: 130px;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #76cbff;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 25px 0 10px 0;
+            color: #34495e;
+        }
+
+        .docs-content p,
+        .docs-content ul,
+        .docs-content ol {
+            margin-bottom: 12px;
+        }
+
+        .docs-content ul,
+        .docs-content ol {
+            padding-left: 25px;
+        }
+
+        .docs-content a {
+            color: #2a9fe0;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        code, kbd {
+            font-family: 'Courier New', monospace;
+            background: #eef2f5;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 0.95em;
+        }
+
+        kbd {
+            border: 1px solid #ccd5dc;
+            border-bottom-width: 2px;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+
+        .code-block code {
+            display: block;
+            white-space: pre;
+            background: none;
+            padding: 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid #e5e9ec;
+            vertical-align: top;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        /* Note Banner */
+        .note-banner {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .note-banner strong {
+            color: #856404;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #76cbff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+            }
+
+            header {
+                position: static;
+            }
+
+            .docs-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 30px 0;
+            }
+
+            .toc {
+                position: static;
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+            .docs-content section {
+                scroll-margin-top: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html"><img src="assets/logo-text-color.svg" alt="Seiche Logo" class="logo"></a>
+                <nav>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#download">Download</a>
+                    <a href="docs.html">Docs</a>
+                    <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank">GitHub</a>
+                    <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank">Discord</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="docs-layout">
+            <!-- Table of Contents -->
+            <aside class="toc">
+                <h4>Contents</h4>
+                <ol>
+                    <li><a href="#getting-started">Getting Started</a></li>
+                    <li><a href="#workflow">Simulation Workflow</a></li>
+                    <li><a href="#camera">Camera &amp; Navigation</a></li>
+                    <li><a href="#panels">Panels</a></li>
+                    <li><a href="#tools">Editing Tools</a></li>
+                    <li><a href="#rendering">Rendering</a></li>
+                    <li><a href="#settings">Settings</a></li>
+                    <li><a href="#shortcuts">Keyboard Shortcuts</a></li>
+                    <li><a href="#cli">Command-Line Rendering</a></li>
+                    <li><a href="#help">Getting Help</a></li>
+                </ol>
+            </aside>
+
+            <main class="docs-content">
+                <h1>User Guide</h1>
+                <p class="lead">Everything you need to go from a 3D mesh to a rendered, measurable room. Written for Seiche 1.1.0. On macOS, use <kbd>⌘ Cmd</kbd> wherever this guide says <kbd>Ctrl</kbd>.</p>
+
+                <section id="getting-started">
+                    <h2>Getting Started</h2>
+                    <p>Download Seiche from the <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" target="_blank">latest release</a> and unzip it. The <code>materials</code> folder ships next to the app.</p>
+                    <p>To start a new project, press <kbd>Ctrl</kbd>+<kbd>N</kbd> or choose <em>File → New Project</em> and select a 3D mesh. Supported formats are <code>.stl</code> and <code>.obj</code>. Near-coincident vertices are welded on import, so meshes exported with tiny gaps still form closed surfaces.</p>
+                    <p>Work is saved as a <code>.room</code> file (<kbd>Ctrl</kbd>+<kbd>S</kbd>, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to save as). It stores the mesh, room scale, source and listener points, and surface materials. Reopen it with <kbd>Ctrl</kbd>+<kbd>O</kbd> or from <em>File → Recent Projects</em>.</p>
+                </section>
+
+                <section id="workflow">
+                    <h2>Simulation Workflow</h2>
+                    <p>Every project consists of <strong>surfaces</strong> and <strong>points</strong>.</p>
+                    <h3>Surfaces</h3>
+                    <p>Surfaces are the walls, floors and ceilings that reflect and absorb sound. Each surface can be given a <strong>material</strong>, which sets how much sound it absorbs per frequency band. Left-click a surface to select it; left-click empty space to clear the selection.</p>
+                    <h3>Points</h3>
+                    <p><strong>Sources</strong> act as speakers radiating in all directions. <strong>Listeners</strong> act as simulated heads with left and right ears, and an arrow shows which way each listener faces.</p>
+                    <ul>
+                        <li>Press <kbd>P</kbd> to cycle placement: off → add sources → add listeners → off. You can also use <em>Add Source</em> / <em>Add Listener</em> in the bottom toolbar; click the active button again to stop placing.</li>
+                        <li>Click a surface to place a point on it, then use the <strong>scroll wheel</strong> (or <em>Point Distance</em> in the Properties panel) to move it away from the surface.</li>
+                        <li>Points take priority when selecting, even when they sit behind surfaces. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects all points.</li>
+                        <li>Press <kbd>T</kbd> to toggle <em>Transparency Mode</em>, which makes points inside the room much easier to see and place.</li>
+                    </ul>
+                </section>
+
+                <section id="camera">
+                    <h2>Camera &amp; Navigation</h2>
+                    <ul>
+                        <li><strong>Orbit:</strong> hold left-click and drag.</li>
+                        <li><strong>Zoom:</strong> scroll wheel. Zooming moves toward the surface under the cursor, so you can dive into a corner of the room.</li>
+                        <li><strong>Move:</strong> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys glide the camera forward, left, back and right. Hold several keys to move diagonally.</li>
+                        <li><strong>Reset:</strong> press <kbd>R</kbd> or choose <em>View → Reset Camera</em> to frame the whole model again.</li>
+                    </ul>
+                </section>
+
+                <section id="panels">
+                    <h2>Panels</h2>
+                    <p>Drag the splitter handles between panels to resize them.</p>
+                    <h3>Library</h3>
+                    <p>The Library on the left holds sounds and materials. Click <em>Browse Folder</em> to choose the folder your audio files live in. Materials are <code>.mat</code> files loaded from the <code>materials</code> folder and shown as a tree that mirrors its sub-folders. Use the search bar to filter both lists.</p>
+                    <p>To apply an item, select a surface or source and double-click the material or sound. You can also drag a material straight onto a surface in the viewport.</p>
+                    <h3>Properties</h3>
+                    <p>The Properties panel follows your selection:</p>
+                    <ul>
+                        <li><strong>Nothing selected:</strong> <em>Room Scale</em> resizes the room while keeping surfaces and points in proportion.</li>
+                        <li><strong>Point:</strong> name, type (source or listener), audio file and volume for sources, <em>Facing Direction</em> for listeners, and <em>Point Distance</em> from its surface.</li>
+                        <li><strong>Surface:</strong> material and texture, with a preview of the assigned material.</li>
+                    </ul>
+                    <h3>Assets</h3>
+                    <p>The Assets panel lists everything in the scene. <strong>Surfaces</strong> appear as a tree, including any groups you create, and <strong>Sources</strong> and <strong>Listeners</strong> are listed by name. Click an entry to select it in the viewport. A search bar filters the list.</p>
+                </section>
+
+                <section id="tools">
+                    <h2>Editing Tools</h2>
+                    <p>Cut, copy, paste, delete, undo and redo are available from the <em>Edit</em> menu, the toolbar under the menus, and the usual <kbd>Ctrl</kbd> shortcuts. Undo and redo cover every action in the scene; cut, copy, paste and delete apply to points.</p>
+                    <ul>
+                        <li><strong>Move</strong> (toolbar): drag a selected point across surfaces.</li>
+                        <li><strong>Measure</strong> (toolbar): click a start and an end point; the distance in meters appears in the status bar at the bottom of the window.</li>
+                    </ul>
+                    <p>The measurement grid under the model is labeled with its units. Change its spacing in <em>Settings → Display</em>.</p>
+                </section>
+
+                <section id="rendering">
+                    <h2>Rendering</h2>
+                    <p>Once you have at least one source with an audio file and one listener, press <em>Render</em> in the bottom toolbar. In <em>Render Options</em>, choose the listeners to render and a method:</p>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>Method</th><th>Best for</th><th>Output</th></tr>
+                            <tr><td>Ray Tracing (ISM + Monte Carlo)</td><td>Everyday use. Exact early reflections from image sources plus a ray-traced reverberant tail. Fast, GPU-accelerated where available.</td><td>Stereo (binaural) <code>.wav</code> + metrics</td></tr>
+                            <tr><td>DG Wave Solver (2D)</td><td>Wave effects such as diffraction and room modes at low frequencies, on a 2D slice.</td><td>Mono <code>.wav</code></td></tr>
+                            <tr><td>DG Wave Solver (3D)</td><td>Full wave-based simulation. Much slower; keep the max frequency low.</td><td>Mono <code>.wav</code></td></tr>
+                        </table>
+                    </div>
+                    <p>Renders go into the <strong>Simulation Queue</strong> (<em>View → Simulation Queue</em>), where you can track progress and use <em>Cancel Current</em> or <em>Cancel All</em>.</p>
+                    <h3>Comparing results</h3>
+                    <p>When a batch finishes, Seiche offers to open the <strong>Comparison</strong> window for playback and A/B listening. It also shows acoustic metrics for each source-listener pair:</p>
+                    <ul>
+                        <li><strong>T20, T30:</strong> reverberation time extrapolated from the first 20/30 dB of decay.</li>
+                        <li><strong>EDT:</strong> early decay time.</li>
+                        <li><strong>SPL:</strong> direct, reflected and total sound pressure level, plus A-, B- and C-weighted totals.</li>
+                    </ul>
+                    <p>Double-click a completed batch in the queue to reopen its comparison.</p>
+                </section>
+
+                <section id="settings">
+                    <h2>Settings</h2>
+                    <h3>Preferences</h3>
+                    <p>Default folder for project files, auto-save on/off, and the auto-save interval in minutes.</p>
+                    <h3>Display</h3>
+                    <ul>
+                        <li><em>Show measurement grid</em> and <em>Grid minor spacing</em>.</li>
+                        <li><em>Transparency alpha</em>: how see-through surfaces are in Transparency Mode (<kbd>T</kbd>).</li>
+                        <li><em>Point marker size</em>: size of source/listener markers (also affects how easy they are to click).</li>
+                        <li><em>Solid colors only</em>: draw surfaces in their material colors without textures.</li>
+                    </ul>
+                    <h3>Audio</h3>
+                    <p>Output sample rate. Files are written as 16-bit PCM WAV.</p>
+                    <h3>Simulation</h3>
+                    <p>Hover over any setting for a tooltip explaining it.</p>
+                    <ul>
+                        <li><em>Max ISM Order</em> (1–10, default 3): highest reflection order computed exactly by the image-source method. Higher is more accurate but much slower.</li>
+                        <li><em>Number of Rays</em> (1,000–100,000, default 10,000): rays traced per source and listener ear for the reverberant tail.</li>
+                        <li><em>Default Absorption</em> (0–1, default 0.2): absorption for surfaces with no material assigned.</li>
+                        <li><em>Default Scattering</em> (0–1, default 0.1): how diffusely surfaces with no material reflect sound. 0 is mirror-like, 1 is fully diffuse.</li>
+                        <li><em>Enable air absorption</em> (default on): attenuates rays with the distance they travel through air.</li>
+                    </ul>
+                    <h3>Language</h3>
+                    <p><em>Settings → Language</em> switches the interface between English and Simplified Chinese.</p>
+                    <h3>Keyboard Shortcuts</h3>
+                    <p>Lists every shortcut (shortcuts are not currently customizable).</p>
+                </section>
+
+                <section id="shortcuts">
+                    <h2>Keyboard Shortcuts</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>Keys</th><th>Action</th></tr>
+                            <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New project</td></tr>
+                            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Open project</td></tr>
+                            <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save / Save as</td></tr>
+                            <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo / Redo</td></tr>
+                            <tr><td><kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>C</kbd> / <kbd>V</kbd></td><td>Cut / Copy / Paste points</td></tr>
+                            <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Select all points</td></tr>
+                            <tr><td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td><td>Delete selected point</td></tr>
+                            <tr><td><kbd>P</kbd></td><td>Cycle placement: sources → listeners → off</td></tr>
+                            <tr><td><kbd>T</kbd></td><td>Toggle Transparency Mode</td></tr>
+                            <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows</td><td>Move camera</td></tr>
+                            <tr><td><kbd>R</kbd></td><td>Reset camera</td></tr>
+                            <tr><td><kbd>C</kbd></td><td>Clear <strong>all</strong> placed points</td></tr>
+                        </table>
+                    </div>
+                    <div class="note-banner">
+                        <strong>Careful:</strong> <kbd>C</kbd> on its own (without <kbd>Ctrl</kbd>) removes every source and listener, and it currently <strong>cannot be undone</strong>. Save your project before experimenting.
+                    </div>
+                </section>
+
+                <section id="cli">
+                    <h2>Command-Line Rendering</h2>
+                    <p><code>SeicheCLI</code> is a headless renderer for <code>.room</code> files saved from the app. It is built alongside Seiche when compiling from source. It renders every source/listener pair without opening a window.</p>
+                    <div class="code-block"><code>$ ./build/SeicheCLI --project my_room.room --output renders/my_room</code></div>
+                    <p>Relative paths inside a <code>.room</code> file (mesh, audio) are resolved against that file's folder. Every source needs an audio file, either its own or the project's default sound; otherwise the CLI exits with an error.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>Option</th><th>Default</th><th>Description</th></tr>
+                            <tr><td><code>-p, --project &lt;file&gt;</code></td><td><em>required</em></td><td>Project file to render.</td></tr>
+                            <tr><td><code>-o, --output &lt;dir&gt;</code></td><td><code>outputs/simulation_&lt;timestamp&gt;</code></td><td>Output directory (default is next to the executable).</td></tr>
+                            <tr><td><code>--method &lt;method&gt;</code></td><td><code>ray</code></td><td><code>ray</code>, <code>dg2d</code>, or <code>dg3d</code>.</td></tr>
+                            <tr><td><code>--max-order &lt;order&gt;</code></td><td><code>3</code></td><td>Maximum image-source reflection order (<code>ray</code>).</td></tr>
+                            <tr><td><code>--n-rays &lt;count&gt;</code></td><td><code>10000</code></td><td>Number of rays (<code>ray</code>).</td></tr>
+                            <tr><td><code>--scattering &lt;value&gt;</code></td><td><code>0.1</code></td><td>Scattering coefficient, 0–1 (<code>ray</code>).</td></tr>
+                            <tr><td><code>--air-absorption &lt;state&gt;</code></td><td><code>on</code></td><td><code>on</code> or <code>off</code>.</td></tr>
+                            <tr><td><code>--dg-poly-order &lt;order&gt;</code></td><td><code>3</code></td><td>DG polynomial order (<code>dg2d</code>/<code>dg3d</code>).</td></tr>
+                            <tr><td><code>--dg-max-frequency &lt;hz&gt;</code></td><td><code>1000</code></td><td>Highest frequency resolved by DG.</td></tr>
+                            <tr><td><code>--sample-rate &lt;hz&gt;</code></td><td><code>44100</code></td><td>Output sample rate.</td></tr>
+                        </table>
+                    </div>
+                    <p>Progress is printed to stdout, followed by <code>Output: &lt;dir&gt;</code> on success. Errors go to stderr with exit code <code>1</code>.</p>
+                    <h3>Output files</h3>
+                    <ul>
+                        <li><code>&lt;listener&gt;_from_&lt;source&gt;.wav</code>: each source as heard at each listener (stereo for <code>ray</code>, mono for DG).</li>
+                        <li><code>&lt;listener&gt;_mixed.wav</code>: all sources mixed at each listener (<code>ray</code> only).</li>
+                        <li><code>metrics.json</code>, <code>metrics.csv</code>, <code>summary.json</code>: per-pair metrics such as T20, T30 and SPL (<code>ray</code> only).</li>
+                        <li><code>scene.json</code>: the source and listener layout that was rendered.</li>
+                    </ul>
+                    <div class="note-banner">
+                        <strong>Tip:</strong> DG methods are far slower than <code>ray</code>, and cost grows quickly with <code>--dg-max-frequency</code> and <code>--dg-poly-order</code>. Start low, for example <code>--dg-poly-order 2 --dg-max-frequency 200</code>, and use a Release build.
+                    </div>
+                </section>
+
+                <section id="help">
+                    <h2>Getting Help</h2>
+                    <p><em>Help → About Seiche Acoustics</em> shows your version and credits. Found a bug or have an idea? Open an issue on <a href="https://github.com/SeicheAcoustics/Seiche/issues" target="_blank">GitHub</a> or ask on <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank">Discord</a>.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                <a href="index.html">Home</a> |
+                <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank">GitHub</a> |
+                <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank">Discord</a>
+            </p>
+            <p style="margin-top: 20px; color: #95a5a6;">&copy; 2026 Seiche Acoustics. Open-source under the MIT License.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

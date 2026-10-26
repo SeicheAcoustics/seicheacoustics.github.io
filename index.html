@@ -8,7 +8,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://seicheacoustics.github.io/">
     <meta property="og:title" content="Seiche Acoustics">
-    <meta property="og:description" content="Open-source application for easy room acoustic simulations.">
+    <meta name="description" content="Seiche is an open-source app for simulating room acoustics from 3D meshes: ray tracing, wave-based solvers, and acoustic metrics.">
+    <meta property="og:description" content="Open-source room acoustics simulation from 3D meshes: ray tracing, wave-based solvers, and acoustic metrics.">
     <meta property="og:image" content="https://seicheacoustics.github.io/assets/Open-Graph-Image-Preview.png">
     
     <style>
@@ -257,6 +258,35 @@
             box-shadow: 0 10px 40px rgba(0,0,0,0.2);
         }
 
+        /* Features & Download */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card-grid .setup-step {
+            margin-bottom: 0;
+        }
+
+        .card-grid .setup-step h3 {
+            font-size: 1.3rem;
+        }
+
+        .setup-step a.btn-primary {
+            background: #76cbff;
+            color: white;
+            font-size: 1rem;
+            padding: 10px 25px;
+            margin-top: 10px;
+        }
+
+        .download-note {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+        }
+
         /* Contributing Section */
         .contributing-content {
             max-width: 900px;
@@ -341,9 +371,12 @@
     <header>
         <div class="container">
             <div class="header-content">
-                <img src="assets/logo-text-color.svg" alt="PyRoomStudio Logo" class="logo">
+                <img src="assets/logo-text-color.svg" alt="Seiche Logo" class="logo">
                 <nav>
                     <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#download">Download</a>
+                    <a href="docs.html">Docs</a>
                     <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank">GitHub</a>
                     <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank">Discord</a>
                 </nav>
@@ -357,8 +390,9 @@
             <h1>Seiche</h1>
             <p>Seiche (pronounced <i>see-ch</i> or <i>say-ch</i>) is an open-source application for rendering and analyzing acoustical properties of 3D spaces via design meshes.</p>
             <div class="cta-buttons">
-                <a href="https://github.com/SeicheAcoustics/Seiche" class="btn btn-primary" target="_blank">View on GitHub</a>
-                <a href="https://discord.gg/Q9ZtTcZZvH" class="btn btn-secondary" target="_blank">Join Discord</a>
+                <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank">Download</a>
+                <a href="docs.html" class="btn btn-secondary">Read the Docs</a>
+                <a href="https://github.com/SeicheAcoustics/Seiche" class="btn btn-secondary" target="_blank">View on GitHub</a>
             </div>
         </div>
     </section>
@@ -379,6 +413,66 @@
                 Seiche is an open-source application for rendering and analyzing acoustical properties of 3D spaces. 
                 It is inspired by <a href="https://github.com/LCAV/pyroomacoustics" target="_blank">PyRoomAcoustics</a>, a Python library for simulating acoustics.
             </p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2>Features</h2>
+            <p class="section-intro">Import a design mesh, place sources and listeners, assign materials, and hear how the space sounds.</p>
+            <div class="card-grid">
+                <div class="setup-step">
+                    <h3>Bring Your Own Mesh</h3>
+                    <p>Import <code>.stl</code> and <code>.obj</code> models; near-coincident vertices are welded automatically. Save everything, including surface materials, as a <code>.room</code> project.</p>
+                </div>
+                <div class="setup-step">
+                    <h3>Two Simulation Engines</h3>
+                    <p>Fast ray tracing (image sources + Monte Carlo) with GPU acceleration, or wave-based discontinuous Galerkin solvers in 2D and 3D.</p>
+                </div>
+                <div class="setup-step">
+                    <h3>Material Library</h3>
+                    <p>Over 200 absorption datasets (floors, ceilings, walls, seating, foams and more), organized into nested groups. Drag and drop them onto surfaces.</p>
+                </div>
+                <div class="setup-step">
+                    <h3>Listen &amp; Compare</h3>
+                    <p>Binaural listeners render stereo <code>.wav</code> files. Queue many renders, then play them back and A/B compare.</p>
+                </div>
+                <div class="setup-step">
+                    <h3>Acoustic Metrics</h3>
+                    <p>T20, T30, EDT and SPL with A/B/C weighting per source-listener pair, exported to JSON and CSV.</p>
+                </div>
+                <div class="setup-step">
+                    <h3>Headless CLI</h3>
+                    <p><code>SeicheCLI</code> renders saved projects without opening a window, ready for batch jobs and scripting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download">
+        <div class="container">
+            <h2>Download</h2>
+            <p class="section-intro">Pre-built packages include the material library. Available in English and Simplified Chinese.</p>
+            <div class="card-grid">
+                <div class="setup-step">
+                    <h3>Windows</h3>
+                    <p>64-bit <code>.zip</code>. Unzip and run <code>Seiche.exe</code>; no extra runtimes required.</p>
+                    <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank">Latest release</a>
+                </div>
+                <div class="setup-step">
+                    <h3>macOS</h3>
+                    <p>Universal (Apple silicon &amp; Intel) <code>Seiche.app</code> in a <code>.zip</code>.</p>
+                    <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank">Latest release</a>
+                </div>
+                <div class="setup-step">
+                    <h3>Linux</h3>
+                    <p>x86-64 <code>.tar.gz</code> with the <code>Seiche</code> binary and materials. Requires Qt 6 (with Multimedia) installed on your system.</p>
+                    <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank">Latest release</a>
+                </div>
+            </div>
+            <p class="download-note">Prefer to build it yourself? See the <a href="https://github.com/SeicheAcoustics/Seiche#self-compiling" target="_blank">build instructions</a>. New to Seiche? Start with the <a href="docs.html">user guide</a>.</p>
         </div>
     </section>
 
@@ -413,7 +507,7 @@
                     <p>The Issues tab on GitHub contains a running list of features to implement, as well as any bugs or problems that arise from development. For further details and discussions, please join our Discord server.</p>
                     
                     <h3>Materials Database</h3>
-                    <p>We're also looking to expand our project into an open-source database of material coefficients. In the future, we want users to be able to drag-and-drop materials on different surfaces to improve the simulation process.</p>
+                    <p>Seiche ships with over 200 materials you can drag and drop onto surfaces, and we're growing it into an open-source database of absorption coefficients. Have measured data? Contribute a <code>.mat</code> file on GitHub.</p>
                 </div>
             </div>
         </div>
@@ -428,7 +522,8 @@
                 <p><strong>Evan M. Matthews</strong> - <a href="mailto:ematth1@outlook.com">ematth1@outlook.com</a> - <a href="https://ematth.dev" target="_blank">https://ematth.dev</a><br><em>Co-Founder & Programmer</em></p>
             </div>
             <p style="margin-top: 30px;">
-                <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank">GitHub</a> | 
+                <a href="docs.html">Docs</a> |
+                <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank">GitHub</a> |
                 <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank">Discord</a>
             </p>
             <p style="margin-top: 20px; color: #95a5a6;">&copy; 2026 Seiche Acoustics. Open-source under the MIT License.</p>
