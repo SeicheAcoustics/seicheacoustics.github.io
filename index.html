@@ -1,439 +1,841 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seiche Acoustics</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seiche Acoustics — Open-Source 3D Room Acoustics Simulator</title>
 
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://seicheacoustics.github.io/">
-    <meta property="og:title" content="Seiche Acoustics">
-    <meta property="og:description" content="Open-source application for easy room acoustic simulations.">
-    <meta property="og:image" content="https://seicheacoustics.github.io/assets/Open-Graph-Image-Preview.png">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta name="description" content="Seiche is an open-source app for simulating room acoustics from 3D meshes: ray tracing, wave-based solvers, 200+ materials, and acoustic metrics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seicheacoustics.github.io/">
+  <meta property="og:title" content="Seiche Acoustics">
+  <meta property="og:description" content="Open-source room acoustics simulation from 3D meshes: ray tracing, wave-based solvers, and acoustic metrics.">
+  <meta property="og:image" content="https://seicheacoustics.github.io/assets/Open-Graph-Image-Preview.png">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f8f9fa;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            height: 60px;
-        }
-
-        nav a {
-            color: #333;
-            text-decoration: none;
-            margin-left: 30px;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #76cbff;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #76cbff 0%, #ffb55c 100%) !important;
-            color: white;
-            padding: 100px 0;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 30px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 15px 35px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            display: inline-block;
-            font-size: 1.1rem;
-        }
-
-        .btn-primary {
-            background: white;
-            color: #76cbff;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-
-        .btn-secondary {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            color: #76cbff;
-        }
-
-        /* Note Banner */
-        .note-banner {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 20px;
-            margin: 40px 0;
-            border-radius: 5px;
-        }
-
-        .note-banner strong {
-            color: #856404;
-        }
-
-        /* Section Styles */
-        section {
-            padding: 80px 0;
-        }
-
-        section:nth-child(even):not(.hero) {
-            background: white;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: #2c3e50;
-            text-align: center;
-        }
-
-        h3 {
-            font-size: 1.8rem;
-            margin: 30px 0 15px 0;
-            color: #34495e;
-        }
-
-        .section-intro {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 50px auto;
-            font-size: 1.1rem;
-            color: #666;
-        }
-
-        /* Mission Statement */
-        .mission-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-            margin-top: 40px;
-        }
-
-        .mission-text ol {
-            font-size: 1.2rem;
-            line-height: 2;
-            padding-left: 20px;
-        }
-
-        .mission-text li {
-            margin-bottom: 15px;
-        }
-
-        .mission-image {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        /* Setup Section */
-        .setup-steps {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .setup-step {
-            background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .setup-step h3 {
-            margin-top: 0;
-            color: #76cbff;
-        }
-
-        .code-block {
-            background: #2c3e50;
-            color: #ecf0f1;
-            padding: 20px;
-            border-radius: 5px;
-            overflow-x: auto;
-            font-family: 'Courier New', monospace;
-            margin: 15px 0;
-        }
-
-        .code-block code {
-            display: block;
-            white-space: pre;
-        }
-
-        /* Controls Section */
-        .controls-list {
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-        }
-
-        .controls-list li {
-            background: white;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            list-style: none;
-        }
-
-        .controls-list strong {
-            color: #ffb55c;
-        }
-
-        /* Screenshot Section */
-        .screenshot-container {
-            text-align: center;
-            margin-top: 40px;
-        }
-
-        .screenshot {
-            max-width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-
-        /* Contributing Section */
-        .contributing-content {
-            max-width: 900px;
-            margin: 0 auto;
-            margin-top: 40px;
-        }
-
-        .contributing-image {
-            width: 100%;
-            max-width: 700px;
-            display: block;
-            margin: 0 auto 40px auto;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .contributing-text {
-            font-size: 1.1rem;
-        }
-
-        .contributing-text h3 {
-            color: #76cbff;
-            margin-top: 30px;
-        }
-
-        /* Credits Section */
-        .credits-content {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-        }
-
-        /* Footer */
-        footer {
-            background: #2c3e50;
-            color: white;
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        .contacts {
-            margin: 20px 0;
-        }
-
-        .contacts p {
-            margin: 10px 0;
-        }
-
-        footer a {
-            color: #76cbff;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .mission-content {
-                grid-template-columns: 1fr;
-            }
-
-            nav a {
-                display: block;
-                margin: 10px 0;
-            }
-
-            .header-content {
-                flex-direction: column;
-            }
-        }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-motion');
+    }
+  </script>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <img src="assets/logo-text-color.svg" alt="PyRoomStudio Logo" class="logo">
-                <nav>
-                    <a href="#home">Home</a>
-                    <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank">GitHub</a>
-                    <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank">Discord</a>
-                </nav>
-            </div>
-        </div>
-    </header>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="Seiche Acoustics home">
+        <img src="assets/logo-text-color.svg" alt="Seiche Acoustics" class="brand-logo">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#workflow">Workspace</a>
+        <a href="#engines">Engines</a>
+        <a href="#download">Download</a>
+        <a href="#community">Open Source</a>
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank" rel="noopener">Discord</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary btn-compact" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span>Download</span>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
     <section class="hero" id="home">
-        <div class="container">
-            <h1>Seiche</h1>
-            <p>Seiche (pronounced <i>see-ch</i> or <i>say-ch</i>) is an open-source application for rendering and analyzing acoustical properties of 3D spaces via design meshes.</p>
-            <div class="cta-buttons">
-                <a href="https://github.com/SeicheAcoustics/Seiche" class="btn btn-primary" target="_blank">View on GitHub</a>
-                <a href="https://discord.gg/Q9ZtTcZZvH" class="btn btn-secondary" target="_blank">Join Discord</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Hear any room before you build it.</h1>
+          <p class="hero-lead">
+            <strong>Seiche</strong> (pronounced <em>say-ch</em>) turns 3D meshes into binaural audio and acoustic metrics—open-source, cross-platform, and ready to run.
+          </p>
+          <div class="hero-actions">
+            <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" id="hero-download-btn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              <span id="hero-download-label">Download Seiche</span>
+            </a>
+            <a href="docs.html" class="btn btn-secondary">Read the Docs</a>
+            <a href="https://github.com/SeicheAcoustics/Seiche" class="btn-text-link" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="hero-facts tabular">
+            <span><i class="fact-dot"></i>v1.1.0 coming soon · MIT</span>
+            <span><i class="fact-dot fact-dot--amber"></i>Win · macOS · Linux</span>
+            <span><i class="fact-dot"></i>EN &amp; 简体中文</span>
+          </div>
+        </div>
+
+        <div class="chamber-workbench" aria-label="Interactive synthetic 2D room acoustics preview">
+          <div class="chamber-toolbar">
+            <div class="chamber-caption">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/></svg>
+              <span>Interactive preview · Synthetic 2D ray trace</span>
             </div>
-        </div>
-    </section>
-
-    <!-- Screenshot Section -->
-    <section>
-        <div class="container">
-            <div class="screenshot-container">
-                <img src="assets/screenshot.png" alt="Seiche Screenshot" class="screenshot">
+            <div class="chamber-presets" role="group" aria-label="Room surface material preset">
+              <button type="button" class="preset-btn" data-preset="timber" aria-pressed="true">Timber</button>
+              <button type="button" class="preset-btn" data-preset="concrete" aria-pressed="false">Concrete</button>
+              <button type="button" class="preset-btn" data-preset="foam" aria-pressed="false">Foam</button>
+              <button type="button" class="preset-btn" data-preset="glass" aria-pressed="false">Glass</button>
             </div>
+          </div>
+
+          <div class="chamber-stage" id="chamber-stage">
+            <canvas id="acoustics-canvas" aria-label="Interactive 2D room polygon with draggable amber sound source and blue listener"></canvas>
+            <div class="chamber-legend">
+              <span class="legend-item"><i class="legend-swatch legend-swatch--source"></i>Drag Source</span>
+              <span class="legend-item"><i class="legend-swatch legend-swatch--listener"></i>Drag Listener</span>
+            </div>
+          </div>
+
+          <div class="chamber-telemetry tabular">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Est. T30 (synthetic)</span>
+              <span class="telemetry-value" id="stat-t30">0.84 s</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Mean α (1 kHz)</span>
+              <span class="telemetry-value" id="stat-alpha">0.24</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Direct Distance</span>
+              <span class="telemetry-value" id="stat-dist">5.48 m</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Active Rays</span>
+              <span class="telemetry-value" id="stat-rays">36</span>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section>
-        <div class="container">
-            <p class="section-intro">
-                Seiche is an open-source application for rendering and analyzing acoustical properties of 3D spaces. 
-                It is inspired by <a href="https://github.com/LCAV/pyroomacoustics" target="_blank">PyRoomAcoustics</a>, a Python library for simulating acoustics.
-            </p>
+    <section class="band band--white" id="workflow">
+      <div class="container">
+        <div class="section-header" data-reveal="clip">
+          <h2>One workspace. Mesh to sound.</h2>
         </div>
+
+        <div class="app-showcase-perspective">
+          <figure class="app-frame" id="app-tilt-frame">
+            <img src="assets/screenshot.png" alt="Seiche desktop workspace showing a translucent 3D room mesh, sources, listener, and material/property panels." width="1440" height="900">
+            <figcaption>
+              <span>Seiche Desktop · v1.1.0 coming soon</span>
+              <span>.stl · .obj &rarr; .room &rarr; .wav + JSON/CSV</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="workflow-strip">
+          <div class="workflow-col" data-reveal style="--reveal-delay: 0ms;">
+            <div class="workflow-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5"/><path d="M12 22V12"/></svg>
+              <h3>STL &amp; OBJ Import</h3>
+            </div>
+            <p>Auto-welds near-coincident vertices. Saves complete scenes to <code>.room</code>.</p>
+          </div>
+
+          <div class="workflow-col" data-reveal style="--reveal-delay: 70ms;">
+            <div class="workflow-heading workflow-heading--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <h3>200+ Materials</h3>
+            </div>
+            <p>Drag-and-drop <code>.mat</code> absorption datasets onto any surface.</p>
+          </div>
+
+          <div class="workflow-col" data-reveal style="--reveal-delay: 140ms;">
+            <div class="workflow-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+              <h3>Binaural A/B</h3>
+            </div>
+            <p>Queue stereo <code>.wav</code> renders and A/B compare treatments instantly.</p>
+          </div>
+
+          <div class="workflow-col" data-reveal style="--reveal-delay: 210ms;">
+            <div class="workflow-heading workflow-heading--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15c2-6 4-6 6-2s4 1 6-5"/></svg>
+              <h3>T20 · T30 · SPL</h3>
+            </div>
+            <p>Per-pair EDT and A/B/C-weighted SPL exported to JSON and CSV.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Mission Section -->
-    <section id="mission">
-        <div class="container">
-            <h2>Mission Statement</h2>
-            <div class="mission-content">
-                <div class="mission-text">
-                    <p style="font-size: 1.1rem; margin-bottom: 20px;">Seiche has two missions:</p>
-                    <ol>
-                        <li>Make room acoustics design accessible and intuitive for designers via open-source software.</li>
-                        <li>Connect people passionate about designing for the auditory sense, from both the technical and the creative sides.</li>
-                    </ol>
-                    <p style="font-size: 1.1rem; margin-top: 30px;">By accomplishing these missions, we hope to increase the usage of acoustic tools in the design community and make light of sound as a necessary consideration for future spaces.</p>
+    <section class="band" id="engines">
+      <div class="container">
+        <div class="section-header" data-reveal="clip">
+          <h2>Ray tracing, wave solvers, and CLI.</h2>
+        </div>
+
+        <div class="engine-tabs" role="tablist" aria-label="Simulation engines" data-reveal>
+          <button type="button" class="engine-tab" role="tab" id="tab-ray" aria-selected="true" aria-controls="panel-ray">Ray Tracing</button>
+          <button type="button" class="engine-tab" role="tab" id="tab-dg" aria-selected="false" aria-controls="panel-dg">DG Wave Solvers</button>
+          <button type="button" class="engine-tab" role="tab" id="tab-cli" aria-selected="false" aria-controls="panel-cli">SeicheCLI</button>
+        </div>
+
+        <div class="engine-stage" data-reveal>
+          <div class="engine-panel is-active" id="panel-ray" role="tabpanel" aria-labelledby="tab-ray">
+            <div class="engine-copy">
+              <span class="spec-badge" style="align-self: flex-start;">ISM + Monte Carlo · GPU</span>
+              <h3>Fast everyday auralization</h3>
+              <p>Exact early reflections from image sources paired with a ray-traced reverberant tail.</p>
+              <ul class="engine-specs tabular">
+                <li><strong>Output:</strong> Stereo binaural .wav + JSON/CSV metrics</li>
+                <li><strong>Controls:</strong> Max ISM order, ray count, scattering, air absorption</li>
+              </ul>
+            </div>
+            <div class="engine-visual">
+              <svg viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="Geometric specular ray tracing schematic">
+                <rect x="24" y="24" width="412" height="192" rx="6" fill="#FFFFFF" stroke="#B4C3D4" stroke-width="1.75"/>
+                <polyline points="110,140 215,24 352,126" fill="none" stroke="#B34F00" stroke-width="2" class="draw-path"/>
+                <polyline points="110,140 24,84 260,216 352,126" fill="none" stroke="#0B63CE" stroke-width="1.75" stroke-dasharray="6 4"/>
+                <line x1="110" y1="140" x2="352" y2="126" stroke="#111821" stroke-width="1.5" stroke-dasharray="3 4"/>
+                <circle cx="215" cy="24" r="4" fill="#B34F00"/>
+                <circle cx="24" cy="84" r="4" fill="#0B63CE"/>
+                <circle cx="260" cy="216" r="4" fill="#0B63CE"/>
+                <circle cx="110" cy="140" r="9" fill="#E57210" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="352" cy="126" r="9" fill="#0B63CE" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="110" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#3F4B59">SOURCE</text>
+                <text x="352" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#3F4B59">BINAURAL</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="engine-panel" id="panel-dg" role="tabpanel" aria-labelledby="tab-dg">
+            <div class="engine-copy">
+              <span class="spec-badge spec-badge--amber" style="align-self: flex-start;">Discontinuous Galerkin · 2D &amp; 3D</span>
+              <h3>Low-frequency wave physics</h3>
+              <p>Resolves diffraction and standing room modes directly on 2D slices or full 3D volumes.</p>
+              <ul class="engine-specs tabular">
+                <li><strong>Output:</strong> Mono 16-bit PCM .wav</li>
+                <li><strong>Controls:</strong> Polynomial order &amp; max resolved frequency (Hz)</li>
+              </ul>
+            </div>
+            <div class="engine-visual">
+              <svg viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="Discontinuous Galerkin acoustic wave front schematic">
+                <rect x="24" y="24" width="412" height="192" rx="6" fill="#FFFFFF" stroke="#B4C3D4" stroke-width="1.75"/>
+                <circle cx="150" cy="120" r="24" fill="none" stroke="#0B63CE" stroke-width="1.8" opacity="0.85"/>
+                <circle cx="150" cy="120" r="52" fill="none" stroke="#0B63CE" stroke-width="1.6" opacity="0.62"/>
+                <circle cx="150" cy="120" r="82" fill="none" stroke="#0B63CE" stroke-width="1.4" opacity="0.4"/>
+                <circle cx="150" cy="120" r="112" fill="none" stroke="#76CBFF" stroke-width="1.4" opacity="0.55"/>
+                <rect x="255" y="24" width="14" height="92" fill="#E9EFF6" stroke="#566474" stroke-width="1.5"/>
+                <path d="M 269 116 A 48 48 0 0 1 317 164" fill="none" stroke="#B34F00" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <path d="M 269 116 A 84 84 0 0 1 353 200" fill="none" stroke="#B34F00" stroke-width="1.4" opacity="0.65" stroke-dasharray="4 3"/>
+                <circle cx="150" cy="120" r="8" fill="#E57210" stroke="#FFFFFF" stroke-width="2.2"/>
+                <text x="348" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#B34F00">DIFFRACTION</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="engine-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli">
+            <div class="engine-copy">
+              <span class="spec-badge" style="align-self: flex-start;">Headless · Batch &amp; Scripting</span>
+              <h3>Render without opening a window</h3>
+              <p>Run saved <code>.room</code> projects in scripts, sweeps, or automated pipelines.</p>
+              <ul class="engine-specs tabular">
+                <li><strong>Outputs:</strong> Per-pair .wav, mixed .wav, metrics.json/csv, scene.json</li>
+                <li><strong>Reference:</strong> <a href="docs.html#cli">All CLI flags in Docs &rarr;</a></li>
+              </ul>
+            </div>
+            <div class="engine-visual engine-visual--dark">
+              <div class="cli-panel-header" style="border-radius: 6px 6px 0 0;">
+                <span class="cli-panel-title">SeicheCLI</span>
+                <button type="button" class="copy-btn" data-copy="./build/SeicheCLI --project my_room.room --output renders/my_room">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre class="cli-code" style="margin-bottom: 0; border-radius: 0 0 6px 6px;"><code><span class="prompt">$</span> ./build/SeicheCLI \
+  <span class="flag">--project</span> my_room.room \
+  <span class="flag">--output</span> renders/my_room \
+  <span class="flag">--method</span> ray <span class="flag">--n-rays</span> 10000</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--white" id="download">
+      <div class="container">
+        <div class="section-header" data-reveal="clip">
+          <h2>Ship it on your machine.</h2>
+          <p>Pre-built packages include the 200+ material library. English &amp; Simplified Chinese.</p>
+        </div>
+
+        <div class="download-sheet" data-reveal>
+          <div class="download-columns">
+            <div class="download-col">
+              <div>
+                <div class="os-heading">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+                  <h3>Windows</h3>
                 </div>
-                <img src="assets/readme-image.png" alt="Seiche Mission" class="mission-image">
+                <p>64-bit <code class="inline-code">.zip</code>. Unzip and run <code class="inline-code">Seiche.exe</code>.</p>
+              </div>
+              <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
+                <span>Latest release</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              </a>
             </div>
-        </div>
-    </section>
 
-    <!-- Contributing Section -->
-    <section id="contributing">
-        <div class="container">
-            <h2>Get Involved & Contributing</h2>
-            <div class="contributing-content">
-                <img src="assets/contributing-image.png" alt="Contributing to Seiche" class="contributing-image">
-                <div class="contributing-text">
-                    <p>We are always accepting external contributions! We're looking for users who are interested in contributing code (GUI and app functionality) and/or material coefficients (for a public database).</p>
-                    
-                    <h3>Issues</h3>
-                    <p>The Issues tab on GitHub contains a running list of features to implement, as well as any bugs or problems that arise from development. For further details and discussions, please join our Discord server.</p>
-                    
-                    <h3>Materials Database</h3>
-                    <p>We're also looking to expand our project into an open-source database of material coefficients. In the future, we want users to be able to drag-and-drop materials on different surfaces to improve the simulation process.</p>
+            <div class="download-col">
+              <div>
+                <div class="os-heading">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M2 19h20"/></svg>
+                  <h3>macOS</h3>
                 </div>
+                <p>Universal (Apple silicon &amp; Intel) <code class="inline-code">Seiche.app</code>.</p>
+              </div>
+              <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
+                <span>Latest release</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              </a>
             </div>
+
+            <div class="download-col">
+              <div>
+                <div class="os-heading">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  <h3>Linux</h3>
+                </div>
+                <p>x86-64 <code class="inline-code">.tar.gz</code>. Requires Qt 6 (with Multimedia).</p>
+              </div>
+              <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
+                <span>Latest release</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="download-meta-bar">
+            <span>Building from source? <a href="https://github.com/SeicheAcoustics/Seiche#self-compiling" target="_blank" rel="noopener">Self-compiling guide &rarr;</a></span>
+            <span>First time? <a href="docs.html">Read the User Guide &rarr;</a></span>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <h3><font color="white">Contacts</font></h3>
-            <div class="contacts">
-                <p><strong>William (Zhiwen) Chen</strong> - <a href="mailto:williamchzw@gmail.com">williamchzw@gmail.com</a><br><em>Co-Founder & Designer</em></p>
-                <p><strong>Evan M. Matthews</strong> - <a href="mailto:ematth1@outlook.com">ematth1@outlook.com</a> - <a href="https://ematth.dev" target="_blank">https://ematth.dev</a><br><em>Co-Founder & Programmer</em></p>
+    <section class="band" id="community">
+      <div class="container">
+        <div class="split-narrative">
+          <div data-reveal="clip">
+            <div class="section-header" style="margin-bottom: 14px;">
+              <h2>Open-source acoustics for everyone.</h2>
             </div>
-            <p style="margin-top: 30px;">
-                <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank">GitHub</a> | 
-                <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank">Discord</a>
-            </p>
-            <p style="margin-top: 20px; color: #95a5a6;">&copy; 2026 Seiche Acoustics. Open-source under the MIT License.</p>
+            <ol class="mission-list">
+              <li>Make room acoustics design accessible and intuitive via open-source software.</li>
+              <li>Connect technical acousticians and spatial designers around a shared open <code class="inline-code">.mat</code> library.</li>
+            </ol>
+            <div class="action-row">
+              <a href="https://github.com/SeicheAcoustics/Seiche/issues" class="btn btn-primary btn-compact" target="_blank" rel="noopener">GitHub Issues</a>
+              <a href="https://github.com/SeicheAcoustics/Seiche" class="btn btn-secondary btn-compact" target="_blank" rel="noopener">Contribute .mat Data</a>
+              <a href="https://discord.gg/Q9ZtTcZZvH" class="btn btn-secondary btn-compact" target="_blank" rel="noopener">Join Discord</a>
+            </div>
+          </div>
+
+          <div class="diagram-plate" data-reveal>
+            <svg viewBox="0 0 640 310" role="img" aria-labelledby="ecosystem-title ecosystem-desc">
+              <title id="ecosystem-title">Seiche open-source collaborative loop</title>
+              <desc id="ecosystem-desc">Sound Experts, Spatial Designers, and Open-Source Developers collaborate through Seiche to turn room geometry and measured .mat absorption data into audible spaces before construction.</desc>
+
+              <rect x="0" y="0" width="640" height="310" rx="8" fill="#F3F6FA"/>
+
+              <line x1="192" y1="100" x2="254" y2="136" stroke="#B34F00" stroke-width="2" class="draw-path"/>
+              <line x1="448" y1="100" x2="386" y2="136" stroke="#0B63CE" stroke-width="2" class="draw-path"/>
+              <line x1="320" y1="238" x2="320" y2="222" stroke="#111821" stroke-width="2" class="draw-path"/>
+
+              <rect x="16" y="18" width="212" height="82" rx="8" fill="#FFFFFF" stroke="#F3D1A8" stroke-width="1.5"/>
+              <text x="32" y="45" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#111821">Sound &amp; DSP Experts</text>
+              <text x="32" y="66" font-family="Public Sans, sans-serif" font-size="12" fill="#3F4B59">Measured .mat absorption data</text>
+              <text x="32" y="84" font-family="Public Sans, sans-serif" font-size="12" fill="#566474">Acoustics labs &amp; solver rigor</text>
+
+              <rect x="412" y="18" width="212" height="82" rx="8" fill="#FFFFFF" stroke="#B8D8F8" stroke-width="1.5"/>
+              <text x="428" y="45" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#111821">Spatial Designers</text>
+              <text x="428" y="66" font-family="Public Sans, sans-serif" font-size="12" fill="#3F4B59">Architects, interior &amp; UX</text>
+              <text x="428" y="84" font-family="Public Sans, sans-serif" font-size="12" fill="#566474">Co-design before build</text>
+
+              <polygon points="320,102 388,133 388,191 320,222 252,191 252,133" fill="#111821" stroke="#76CBFF" stroke-width="2"/>
+              <text x="320" y="159" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Seiche</text>
+              <text x="320" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#FFB55C">MIT · Open Source</text>
+
+              <rect x="176" y="238" width="288" height="58" rx="8" fill="#FFFFFF" stroke="#B4C3D4" stroke-width="1.5"/>
+              <text x="320" y="263" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#111821">Developers, Educators &amp; Musicians</text>
+              <text x="320" y="282" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" fill="#3F4B59">C++/Qt GUI, SeicheCLI, bug reports &amp; docs</text>
+            </svg>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-text-color.svg" alt="Seiche Acoustics" style="height: 44px; width: auto;">
+          <p>Open-source room acoustics simulation from 3D meshes.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contacts</h3>
+          <div class="footer-contacts">
+            <div>
+              <strong>William (Zhiwen) Chen</strong> · <em>Co-Founder &amp; Designer</em><br>
+              <a href="mailto:willc@illinois.edu">willc@illinois.edu</a>
+            </div>
+            <div>
+              <strong>Evan M. Matthews</strong> · <em>Co-Founder &amp; Programmer</em><br>
+              <a href="mailto:ematth1@outlook.com">ematth1@outlook.com</a> · <a href="https://ematth.dev" target="_blank" rel="noopener">ematth.dev</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <ul class="footer-links">
+            <li><a href="docs.html">User Guide &amp; CLI Docs</a></li>
+            <li><a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" target="_blank" rel="noopener">Latest Release</a></li>
+            <li><a href="https://github.com/SeicheAcoustics/Seiche" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://discord.gg/Q9ZtTcZZvH" target="_blank" rel="noopener">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Seiche Acoustics · MIT License</span>
+        <span>Inspired by <a href="https://github.com/LCAV/pyroomacoustics" target="_blank" rel="noopener">PyRoomAcoustics</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Mobile nav toggle
+      var navToggle = document.getElementById('nav-toggle');
+      var siteNav = document.getElementById('site-nav');
+      if (navToggle && siteNav) {
+        navToggle.addEventListener('click', function () {
+          var open = siteNav.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        siteNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            siteNav.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Platform-aware hero CTA label
+      var dlLabel = document.getElementById('hero-download-label');
+      if (dlLabel && navigator.userAgent) {
+        var ua = navigator.userAgent;
+        if (/Mac/i.test(ua) && !/iPhone|iPad/i.test(ua)) dlLabel.textContent = 'Download for macOS';
+        else if (/Win/i.test(ua)) dlLabel.textContent = 'Download for Windows';
+        else if (/Linux/i.test(ua) && !/Android/i.test(ua)) dlLabel.textContent = 'Download for Linux';
+      }
+
+      // Engine switcher tabs
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.engine-tab'));
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('aria-controls');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('.engine-panel').forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.id === targetId);
+          });
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          if (!text || !navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(function () {
+            var span = btn.querySelector('span');
+            if (span) {
+              var prev = span.textContent;
+              span.textContent = 'Copied';
+              setTimeout(function () { span.textContent = prev; }, 1600);
+            }
+          });
+        });
+      });
+
+      // Scroll-driven choreography: progress hairline, reveals, and 3D app-frame tilt-to-flat
+      if (!reducedMotion) {
+        var revealEls = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window && revealEls.length) {
+          var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+          revealEls.forEach(function (el) { revealObserver.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+
+        var progressBar = document.getElementById('scroll-progress');
+        var tiltFrame = document.getElementById('app-tilt-frame');
+        var scrollRaf = null;
+
+        function onScrollFrame() {
+          scrollRaf = null;
+          var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          if (progressBar && maxScroll > 0) {
+            var pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+            progressBar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+          }
+          if (tiltFrame) {
+            var rect = tiltFrame.getBoundingClientRect();
+            var vh = window.innerHeight || 900;
+            // Progress 0 as frame enters bottom, 1 once upper third reaches mid-viewport
+            var p = Math.min(1, Math.max(0, (vh * 0.92 - rect.top) / (vh * 0.62)));
+            var eased = 1 - Math.pow(1 - p, 3);
+            var deg = (1 - eased) * 7.5;
+            var scale = 0.955 + eased * 0.045;
+            tiltFrame.style.setProperty('--tilt-x', deg.toFixed(2) + 'deg');
+            tiltFrame.style.setProperty('--tilt-scale', scale.toFixed(4));
+          }
+        }
+
+        window.addEventListener('scroll', function () {
+          if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame);
+        }, { passive: true });
+        onScrollFrame();
+      }
+
+      // Interactive 2D Acoustic Ray-Tracing & Wave-Front Chamber (pauses when offscreen)
+      var canvas = document.getElementById('acoustics-canvas');
+      var stage = document.getElementById('chamber-stage');
+      if (!canvas || !stage) return;
+
+      var ctx = canvas.getContext('2d');
+      var PRESETS = {
+        timber:   { alpha: 0.24, t30Base: 0.84, maxBounces: 3, wallFill: 'rgba(255, 181, 92, 0.08)', wallStroke: '#B34F00' },
+        concrete: { alpha: 0.06, t30Base: 2.35, maxBounces: 4, wallFill: 'rgba(17, 24, 33, 0.05)',   wallStroke: '#3F4B59' },
+        foam:     { alpha: 0.72, t30Base: 0.26, maxBounces: 2, wallFill: 'rgba(11, 99, 206, 0.08)',  wallStroke: '#0B63CE' },
+        glass:    { alpha: 0.12, t30Base: 1.68, maxBounces: 4, wallFill: 'rgba(118, 203, 255, 0.14)', wallStroke: '#0B63CE' }
+      };
+
+      var activePreset = 'timber';
+      var ROOM_POLY = [
+        { x: 0.14, y: 0.30 },
+        { x: 0.56, y: 0.12 },
+        { x: 0.88, y: 0.28 },
+        { x: 0.78, y: 0.78 },
+        { x: 0.30, y: 0.86 },
+        { x: 0.10, y: 0.58 }
+      ];
+
+      var source = { x: 0.30, y: 0.52 };
+      var listener = { x: 0.65, y: 0.48 };
+      var dragging = null;
+      var pulsePhase = 0;
+      var canvasVisible = true;
+      var canvasRaf = null;
+
+      var statT30 = document.getElementById('stat-t30');
+      var statAlpha = document.getElementById('stat-alpha');
+      var statDist = document.getElementById('stat-dist');
+      var statRays = document.getElementById('stat-rays');
+
+      function pointInPoly(pt, poly) {
+        var inside = false;
+        for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          var xi = poly[i].x, yi = poly[i].y;
+          var xj = poly[j].x, yj = poly[j].y;
+          var intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+            (pt.x < (xj - xi) * (pt.y - yi) / (yj - yi + 1e-9) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      function raySegmentIntersect(ox, oy, dx, dy, x1, y1, x2, y2) {
+        var vx = x2 - x1;
+        var vy = y2 - y1;
+        var denom = dx * vy - dy * vx;
+        if (Math.abs(denom) < 1e-8) return null;
+        var t = ((x1 - ox) * vy - (y1 - oy) * vx) / denom;
+        var u = ((x1 - ox) * dy - (y1 - oy) * dx) / denom;
+        if (t > 1e-4 && u >= 0 && u <= 1) {
+          var len = Math.hypot(vx, vy) || 1;
+          var nx = -vy / len;
+          var ny = vx / len;
+          if (dx * nx + dy * ny > 0) { nx = -nx; ny = -ny; }
+          return { t: t, x: ox + dx * t, y: oy + dy * t, nx: nx, ny: ny };
+        }
+        return null;
+      }
+
+      function resizeCanvas() {
+        var rect = stage.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function updateReadouts() {
+        var cfg = PRESETS[activePreset];
+        var dx = (listener.x - source.x) * 14.0;
+        var dy = (listener.y - source.y) * 9.5;
+        var dist = Math.hypot(dx, dy);
+        var t30 = Math.max(0.18, cfg.t30Base + (dist - 5.0) * 0.015);
+        if (statT30) statT30.textContent = t30.toFixed(2) + ' s';
+        if (statAlpha) statAlpha.textContent = cfg.alpha.toFixed(2);
+        if (statDist) statDist.textContent = dist.toFixed(2) + ' m';
+        if (statRays) statRays.textContent = String(cfg.maxBounces * 12);
+      }
+
+      function draw() {
+        var w = stage.clientWidth;
+        var h = stage.clientHeight;
+        if (!w || !h) return;
+
+        var cfg = PRESETS[activePreset];
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(17, 24, 33, 0.055)';
+        ctx.lineWidth = 1;
+        for (var gx = 28; gx < w; gx += 28) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (var gy = 28; gy < h; gy += 28) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+        ctx.restore();
+
+        var polyPx = ROOM_POLY.map(function (p) { return { x: p.x * w, y: p.y * h }; });
+        var srcPx = { x: source.x * w, y: source.y * h };
+        var lstPx = { x: listener.x * w, y: listener.y * h };
+
+        ctx.save();
+        ctx.beginPath();
+        polyPx.forEach(function (p, i) { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.closePath();
+        ctx.fillStyle = cfg.wallFill;
+        ctx.fill();
+        ctx.clip();
+
+        for (var r = 0; r < 4; r++) {
+          var prog = (pulsePhase + r / 4) % 1;
+          var radius = prog * Math.max(w, h) * 0.72;
+          var alphaRing = (1 - prog) * (1 - cfg.alpha * 0.55) * 0.28;
+          ctx.beginPath();
+          ctx.arc(srcPx.x, srcPx.y, radius, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(11, 99, 206, ' + alphaRing.toFixed(3) + ')';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+
+        for (var k = 0; k < 18; k++) {
+          var angle = (k / 18) * Math.PI * 2 + 0.14;
+          var ox = srcPx.x, oy = srcPx.y;
+          var dx = Math.cos(angle), dy = Math.sin(angle);
+          var energy = 1.0;
+
+          for (var b = 0; b < cfg.maxBounces; b++) {
+            var nearest = null;
+            for (var e = 0; e < polyPx.length; e++) {
+              var aPt = polyPx[e], bPt = polyPx[(e + 1) % polyPx.length];
+              var hit = raySegmentIntersect(ox, oy, dx, dy, aPt.x, aPt.y, bPt.x, bPt.y);
+              if (hit && (!nearest || hit.t < nearest.t)) nearest = hit;
+            }
+            if (!nearest) break;
+
+            var strokeAlpha = Math.max(0.06, energy * (b === 0 ? 0.42 : 0.26));
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(nearest.x, nearest.y);
+            ctx.strokeStyle = b === 0
+              ? 'rgba(179, 79, 0, ' + strokeAlpha.toFixed(3) + ')'
+              : 'rgba(11, 99, 206, ' + strokeAlpha.toFixed(3) + ')';
+            ctx.lineWidth = b === 0 ? 1.35 : 1.05;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(nearest.x, nearest.y, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(11, 99, 206, ' + (strokeAlpha * 1.4).toFixed(3) + ')';
+            ctx.fill();
+
+            var dot = dx * nearest.nx + dy * nearest.ny;
+            dx = dx - 2 * dot * nearest.nx;
+            dy = dy - 2 * dot * nearest.ny;
+            ox = nearest.x + dx * 0.5;
+            oy = nearest.y + dy * 0.5;
+            energy *= (1 - cfg.alpha * 0.72);
+            if (energy < 0.08) break;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.moveTo(srcPx.x, srcPx.y);
+        ctx.lineTo(lstPx.x, lstPx.y);
+        ctx.strokeStyle = 'rgba(17, 24, 33, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        ctx.beginPath();
+        polyPx.forEach(function (p, i) { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.closePath();
+        ctx.strokeStyle = cfg.wallStroke;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        polyPx.forEach(function (p) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#111821';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        ctx.beginPath();
+        ctx.arc(srcPx.x, srcPx.y, 15, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 181, 92, 0.28)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(srcPx.x, srcPx.y, 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#E57210';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        var faceAngle = Math.atan2(srcPx.y - lstPx.y, srcPx.x - lstPx.x);
+        ctx.beginPath();
+        ctx.arc(lstPx.x, lstPx.y, 15, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(118, 203, 255, 0.34)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(lstPx.x + Math.cos(faceAngle) * 18, lstPx.y + Math.sin(faceAngle) * 18);
+        ctx.lineTo(lstPx.x + Math.cos(faceAngle + 0.45) * 9, lstPx.y + Math.sin(faceAngle + 0.45) * 9);
+        ctx.lineTo(lstPx.x + Math.cos(faceAngle - 0.45) * 9, lstPx.y + Math.sin(faceAngle - 0.45) * 9);
+        ctx.closePath();
+        ctx.fillStyle = '#0B63CE';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(lstPx.x, lstPx.y, 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#0B63CE';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      }
+
+      function getNormCoords(evt) {
+        var rect = stage.getBoundingClientRect();
+        var clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        var clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return { x: (clientX - rect.left) / rect.width, y: (clientY - rect.top) / rect.height };
+      }
+
+      stage.addEventListener('pointerdown', function (evt) {
+        var pt = getNormCoords(evt);
+        var dSrc = Math.hypot((pt.x - source.x) * stage.clientWidth, (pt.y - source.y) * stage.clientHeight);
+        var dLst = Math.hypot((pt.x - listener.x) * stage.clientWidth, (pt.y - listener.y) * stage.clientHeight);
+        if (dSrc < 28 && dSrc <= dLst) dragging = 'source';
+        else if (dLst < 28) dragging = 'listener';
+        else if (pointInPoly(pt, ROOM_POLY)) {
+          source.x = pt.x; source.y = pt.y; dragging = 'source';
+          updateReadouts(); draw();
+        }
+      });
+
+      window.addEventListener('pointermove', function (evt) {
+        if (!dragging) return;
+        evt.preventDefault();
+        var pt = getNormCoords(evt);
+        if (pointInPoly(pt, ROOM_POLY)) {
+          if (dragging === 'source') { source.x = pt.x; source.y = pt.y; }
+          else { listener.x = pt.x; listener.y = pt.y; }
+          updateReadouts();
+          if (reducedMotion) draw();
+        }
+      }, { passive: false });
+
+      window.addEventListener('pointerup', function () { dragging = null; });
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('data-preset');
+          if (!PRESETS[p]) return;
+          activePreset = p;
+          document.querySelectorAll('.preset-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          updateReadouts();
+          if (reducedMotion) draw();
+        });
+      });
+
+      window.addEventListener('resize', function () { resizeCanvas(); draw(); });
+
+      function tick() {
+        canvasRaf = null;
+        if (!canvasVisible || document.hidden || reducedMotion) return;
+        pulsePhase = (pulsePhase + 0.0038) % 1;
+        draw();
+        canvasRaf = requestAnimationFrame(tick);
+      }
+
+      function startLoop() {
+        if (!canvasRaf && canvasVisible && !document.hidden && !reducedMotion) {
+          canvasRaf = requestAnimationFrame(tick);
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          canvasVisible = entries[0].isIntersecting;
+          if (canvasVisible) startLoop();
+        }, { threshold: 0.05 }).observe(stage);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) startLoop();
+      });
+
+      resizeCanvas();
+      updateReadouts();
+      if (reducedMotion) {
+        pulsePhase = 0.25;
+        draw();
+      } else {
+        startLoop();
+      }
+    })();
+  </script>
 </body>
-
 </html>
