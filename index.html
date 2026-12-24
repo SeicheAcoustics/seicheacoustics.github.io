@@ -12,6 +12,12 @@
   <meta property="og:description" content="Open-source room acoustics simulation from 3D meshes: ray tracing, wave-based solvers, and acoustic metrics.">
   <meta property="og:image" content="https://seicheacoustics.github.io/assets/Open-Graph-Image-Preview.png">
 
+  <meta property="og:image:alt" content="Seiche Acoustics social preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3f6fa">
+  <link rel="canonical" href="https://seicheacoustics.github.io/">
+  <link rel="icon" href="assets/logo-filled.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -38,7 +44,7 @@
         <a href="#community">Open Source</a>
         <a href="docs.html">Docs</a>
         <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="nav-download" target="_blank" rel="noopener">Download latest release</a>
       </nav>
 
       <div class="header-actions">
@@ -66,6 +72,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
               <span id="hero-download-label">Download Seiche</span>
             </a>
+            <a href="https://discord.gg/Q9ZtTcZZvH" class="btn btn-secondary" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33A17.3 17.3 0 0 0 15 4c-.2.36-.43.84-.59 1.23a16 16 0 0 0-4.82 0A12.6 12.6 0 0 0 9 4a17.3 17.3 0 0 0-4.27 1.33C2.03 9.33 1.3 13.23 1.66 17.08a17.4 17.4 0 0 0 5.24 2.65c.42-.57.8-1.18 1.12-1.82a11.3 11.3 0 0 1-1.77-.85l.43-.34a12.4 12.4 0 0 0 10.64 0l.43.34c-.56.33-1.16.62-1.78.85.32.64.7 1.25 1.13 1.82a17.3 17.3 0 0 0 5.24-2.65c.43-4.46-.73-8.33-3.07-11.75ZM8.52 14.71c-1.02 0-1.86-.93-1.86-2.08s.82-2.08 1.86-2.08c1.05 0 1.88.94 1.86 2.08 0 1.15-.82 2.08-1.86 2.08Zm6.96 0c-1.02 0-1.86-.93-1.86-2.08s.82-2.08 1.86-2.08c1.05 0 1.88.94 1.86 2.08 0 1.15-.81 2.08-1.86 2.08Z"/></svg>
+              <span>Discord</span>
+            </a>
             <a href="docs.html" class="btn btn-secondary">Read the Docs</a>
             <a href="https://github.com/SeicheAcoustics/Seiche" class="btn-text-link" target="_blank" rel="noopener">
               <span>GitHub</span>
@@ -73,7 +83,7 @@
             </a>
           </div>
           <div class="hero-facts tabular">
-            <span><i class="fact-dot"></i>v1.1.0 coming soon · MIT</span>
+            <span><i class="fact-dot"></i><a href="https://github.com/SeicheAcoustics/Seiche/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0</a> · <a href="https://github.com/SeicheAcoustics/Seiche/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></span>
             <span><i class="fact-dot fact-dot--amber"></i>Win · macOS · Linux</span>
             <span><i class="fact-dot"></i>EN &amp; 简体中文</span>
           </div>
@@ -131,9 +141,9 @@
 
         <div class="app-showcase-perspective">
           <figure class="app-frame" id="app-tilt-frame">
-            <img src="assets/screenshot.png" alt="Seiche desktop workspace showing a translucent 3D room mesh, sources, listener, and material/property panels." width="1440" height="900">
+            <img src="assets/screenshot.png" alt="Seiche desktop workspace showing a translucent 3D room mesh, sources, listener, and material/property panels." width="2398" height="1650">
             <figcaption>
-              <span>Seiche Desktop · v1.1.0 coming soon</span>
+              <span>Seiche 1.1.0 Desktop</span>
               <span>.stl · .obj &rarr; .room &rarr; .wav + JSON/CSV</span>
             </figcaption>
           </figure>
@@ -254,7 +264,7 @@
             <div class="engine-visual engine-visual--dark">
               <div class="cli-panel-header" style="border-radius: 6px 6px 0 0;">
                 <span class="cli-panel-title">SeicheCLI</span>
-                <button type="button" class="copy-btn" data-copy="./build/SeicheCLI --project my_room.room --output renders/my_room">
+                <button type="button" class="copy-btn" data-copy="./build/SeicheCLI --project my_room.room --output renders/my_room --method ray --n-rays 10000">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   <span>Copy</span>
                 </button>
@@ -273,12 +283,12 @@
       <div class="container">
         <div class="section-header" data-reveal="clip">
           <h2>Ship it on your machine.</h2>
-          <p>Pre-built packages include the 200+ material library. English &amp; Simplified Chinese.</p>
+          <p>Pre-built packages include the 200+ material library. English &amp; Simplified Chinese. Current release: <a href="https://github.com/SeicheAcoustics/Seiche/releases/tag/v1.0.2" target="_blank" rel="noopener">v1.0.2</a>, October 12, 2026.</p>
         </div>
 
         <div class="download-sheet" data-reveal>
           <div class="download-columns">
-            <div class="download-col">
+            <div class="download-col" data-operating-system="Windows">
               <div>
                 <div class="os-heading">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
@@ -287,12 +297,12 @@
                 <p>64-bit <code class="inline-code">.zip</code>. Unzip and run <code class="inline-code">Seiche.exe</code>.</p>
               </div>
               <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
-                <span>Latest release</span>
+                <span>Download for Windows</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
               </a>
             </div>
 
-            <div class="download-col">
+            <div class="download-col" data-operating-system="macOS">
               <div>
                 <div class="os-heading">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M2 19h20"/></svg>
@@ -301,21 +311,21 @@
                 <p>Universal (Apple silicon &amp; Intel) <code class="inline-code">Seiche.app</code>.</p>
               </div>
               <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
-                <span>Latest release</span>
+                <span>Download for macOS</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
               </a>
             </div>
 
-            <div class="download-col">
+            <div class="download-col" data-operating-system="Linux">
               <div>
                 <div class="os-heading">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                   <h3>Linux</h3>
                 </div>
-                <p>x86-64 <code class="inline-code">.tar.gz</code>. Requires Qt 6 (with Multimedia).</p>
+                <p>x86-64 <code class="inline-code">.tar.gz</code>. Requires <a href="https://doc.qt.io/qt-6/get-and-install-qt.html" target="_blank" rel="noopener">Qt 6</a> (with Multimedia).</p>
               </div>
               <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
-                <span>Latest release</span>
+                <span>Download for Linux</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
               </a>
             </div>
@@ -341,8 +351,8 @@
               <li>Connect technical acousticians and spatial designers around a shared open <code class="inline-code">.mat</code> library.</li>
             </ol>
             <div class="action-row">
-              <a href="https://github.com/SeicheAcoustics/Seiche/issues" class="btn btn-primary btn-compact" target="_blank" rel="noopener">GitHub Issues</a>
-              <a href="https://github.com/SeicheAcoustics/Seiche" class="btn btn-secondary btn-compact" target="_blank" rel="noopener">Contribute .mat Data</a>
+              <a href="https://github.com/SeicheAcoustics/Seiche/issues" class="btn btn-primary btn-compact" target="_blank" rel="noopener">Report an issue</a>
+              <a href="https://github.com/SeicheAcoustics/Seiche/tree/main/materials" class="btn btn-secondary btn-compact" target="_blank" rel="noopener">Contribute .mat Data</a>
               <a href="https://discord.gg/Q9ZtTcZZvH" class="btn btn-secondary btn-compact" target="_blank" rel="noopener">Join Discord</a>
             </div>
           </div>
@@ -422,34 +432,36 @@
     </div>
   </footer>
 
+  <script src="site.js"></script>
   <script>
     (function () {
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Mobile nav toggle
-      var navToggle = document.getElementById('nav-toggle');
-      var siteNav = document.getElementById('site-nav');
-      if (navToggle && siteNav) {
-        navToggle.addEventListener('click', function () {
-          var open = siteNav.classList.toggle('is-open');
-          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        siteNav.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            siteNav.classList.remove('is-open');
-            navToggle.setAttribute('aria-expanded', 'false');
-          });
-        });
+      // Platform-aware hero CTA label and download card highlight
+      var operatingSystem = window.detectDesktopOperatingSystem();
+      document.getElementById('hero-download-label').textContent =
+        operatingSystem ? 'Download for ' + operatingSystem : 'Desktop downloads';
+      if (operatingSystem) {
+        var column = document.querySelector('[data-operating-system="' + operatingSystem + '"]');
+        column.classList.add('is-visitor-system');
+        column.querySelector('.os-heading').insertAdjacentHTML('beforeend', '<span class="spec-badge">Your system</span>');
       }
 
-      // Platform-aware hero CTA label
-      var dlLabel = document.getElementById('hero-download-label');
-      if (dlLabel && navigator.userAgent) {
-        var ua = navigator.userAgent;
-        if (/Mac/i.test(ua) && !/iPhone|iPad/i.test(ua)) dlLabel.textContent = 'Download for macOS';
-        else if (/Win/i.test(ua)) dlLabel.textContent = 'Download for Windows';
-        else if (/Linux/i.test(ua) && !/Android/i.test(ua)) dlLabel.textContent = 'Download for Linux';
+      // Underline the header link for the section being read
+      var pageSections = document.querySelectorAll('main section[id]');
+      var navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
+      function markCurrentSection() {
+        var currentId = null;
+        pageSections.forEach(function (section) {
+          if (section.getBoundingClientRect().top < window.innerHeight * 0.4) currentId = section.id;
+        });
+        navLinks.forEach(function (link) {
+          if (link.getAttribute('href') === '#' + currentId) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
       }
+      window.addEventListener('scroll', markCurrentSection, { passive: true });
+      markCurrentSection();
 
       // Engine switcher tabs
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.engine-tab'));
@@ -461,22 +473,6 @@
           });
           document.querySelectorAll('.engine-panel').forEach(function (panel) {
             panel.classList.toggle('is-active', panel.id === targetId);
-          });
-        });
-      });
-
-      // Copy buttons
-      document.querySelectorAll('.copy-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var text = btn.getAttribute('data-copy');
-          if (!text || !navigator.clipboard) return;
-          navigator.clipboard.writeText(text).then(function () {
-            var span = btn.querySelector('span');
-            if (span) {
-              var prev = span.textContent;
-              span.textContent = 'Copied';
-              setTimeout(function () { span.textContent = prev; }, 1600);
-            }
           });
         });
       });

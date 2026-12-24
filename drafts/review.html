@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seiche site — draft improvements</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { display: grid; grid-template-columns: 370px 1fr; height: 100vh; font: 14px/1.45 system-ui, sans-serif; color: #111821; }
+  aside { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid #b4c3d4; }
+  .toolbar { padding: 12px; border-bottom: 1px solid #d3dde8; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .toolbar strong { width: 100%; }
+  #list { overflow-y: auto; flex: 1; }
+  h2 { font-size: 13px; padding: 14px 12px 6px; color: #566474; }
+  .item { padding: 10px 12px; border-bottom: 1px solid #e9eff6; cursor: pointer; }
+  .item:hover { background: #f3f6fa; }
+  .item.is-shown { background: #e6f2fe; }
+  .item b { display: block; }
+  .item p { color: #3f4b59; font-size: 13px; }
+  .item em { display: block; color: #0b63ce; font-size: 12px; font-style: normal; }
+  .item .decide { display: flex; gap: 6px; margin-top: 6px; }
+  button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4c3d4; border-radius: 6px; background: #fff; cursor: pointer; }
+  button[aria-pressed='true'] { background: #111821; border-color: #111821; color: #fff; }
+  main { display: flex; justify-content: center; background: #dde4ec; min-width: 0; overflow: auto; }
+  iframe { border: 0; background: #fff; height: 100%; width: 100%; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<aside>
+  <div class="toolbar">
+    <strong id="summary"></strong>
+    <button type="button" data-width="100%" aria-pressed="true">Desktop</button>
+    <button type="button" data-width="820px" aria-pressed="false">Tablet</button>
+    <button type="button" data-width="390px" aria-pressed="false">Phone</button>
+    <button type="button" id="before" aria-pressed="false">Show original</button>
+    <button type="button" id="show-kept">Preview all kept</button>
+    <button type="button" id="copy-decisions">Copy decisions</button>
+  </div>
+  <div id="list"></div>
+</aside>
+<main><iframe id="frame" title="Site preview"></iframe></main>
+
+<script src="improvements.js"></script>
+<script>
+(function () {
+  var STORAGE_KEY = 'seiche-draft-decisions';
+  var decisions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  var frame = document.getElementById('frame');
+  var list = document.getElementById('list');
+  var beforeButton = document.getElementById('before');
+  var shown = [];
+  var currentPage = 'index';
+
+  function render() {
+    var kept = 0, skipped = 0;
+    window.IMPROVEMENTS.forEach(function (item) {
+      var choice = decisions[item.id];
+      if (choice === 'keep') kept++;
+      if (choice === 'skip') skipped++;
+      var row = document.getElementById('item-' + item.id);
+      row.classList.toggle('is-shown', shown.indexOf(item) !== -1);
+      row.querySelectorAll('[data-choice]').forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.choice === choice);
+      });
+    });
+    document.getElementById('summary').textContent =
+      window.IMPROVEMENTS.length + ' drafts · ' + kept + ' keep · ' + skipped + ' skip';
+  }
+
+  function load() {
+    var url = '../' + currentPage + '.html?draft=' + Date.now();
+    frame.src = url;
+    render();
+  }
+
+  frame.addEventListener('load', function () {
+    var doc = frame.contentDocument, win = frame.contentWindow;
+    if (beforeButton.getAttribute('aria-pressed') !== 'true') {
+      shown.forEach(function (item) { if (item.apply) item.apply(doc, win); });
+    }
+    var target = shown.length === 1 && shown[0].target && doc.querySelector(shown[0].target);
+    if (target) {
+      setTimeout(function () {
+        var top = target.getBoundingClientRect().top + win.scrollY - 100;
+        win.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        var previous = target.style.outline;
+        target.style.outline = '3px solid #e57210';
+        setTimeout(function () { target.style.outline = previous; }, 1600);
+      }, 80);
+    }
+  });
+
+  var group = null;
+  window.IMPROVEMENTS.forEach(function (item) {
+    if (item.group !== group) {
+      group = item.group;
+      list.appendChild(document.createElement('h2')).textContent = group;
+    }
+    var row = list.appendChild(document.createElement('div'));
+    row.className = 'item';
+    row.id = 'item-' + item.id;
+    row.tabIndex = 0;
+    [['b', item.id + ' · ' + item.title], ['p', item.why],
+     ['em', item.noPreview ? 'Not visible on the page; no preview.' : item.hint]].forEach(function (part) {
+      if (part[1]) row.appendChild(document.createElement(part[0])).textContent = part[1];
+    });
+    var decide = row.appendChild(document.createElement('div'));
+    decide.className = 'decide';
+    [['keep', 'Keep'], ['skip', 'Skip']].forEach(function (choice) {
+      var button = decide.appendChild(document.createElement('button'));
+      button.type = 'button';
+      button.dataset.choice = choice[0];
+      button.textContent = choice[1];
+      button.addEventListener('click', function (event) {
+        event.stopPropagation();
+        if (decisions[item.id] === choice[0]) delete decisions[item.id];
+        else decisions[item.id] = choice[0];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(decisions));
+        render();
+      });
+    });
+    function show() {
+      if (item.noPreview) return;
+      shown = [item];
+      currentPage = item.page;
+      beforeButton.setAttribute('aria-pressed', 'false');
+      load();
+    }
+    row.addEventListener('click', show);
+    row.addEventListener('keydown', function (event) { if (event.target === row && event.key === 'Enter') show(); });
+  });
+
+  document.querySelectorAll('[data-width]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      frame.style.width = button.dataset.width;
+      document.querySelectorAll('[data-width]').forEach(function (other) {
+        other.setAttribute('aria-pressed', other === button);
+      });
+      load();
+    });
+  });
+
+  beforeButton.addEventListener('click', function () {
+    beforeButton.setAttribute('aria-pressed', beforeButton.getAttribute('aria-pressed') !== 'true');
+    load();
+  });
+
+  document.getElementById('show-kept').addEventListener('click', function () {
+    var kept = window.IMPROVEMENTS.filter(function (item) { return decisions[item.id] === 'keep' && item.apply; });
+    if (!kept.length) return alert('Nothing marked Keep yet.');
+    /* Preview one page at a time: the current one if it has kept drafts, else the other. */
+    if (!kept.some(function (item) { return item.page === currentPage; })) currentPage = kept[0].page;
+    else if (shown.length > 1) currentPage = currentPage === 'index' ? 'docs' : 'index';
+    shown = kept.filter(function (item) { return item.page === currentPage; });
+    beforeButton.setAttribute('aria-pressed', 'false');
+    load();
+  });
+
+  document.getElementById('copy-decisions').addEventListener('click', function () {
+    function ids(choice) {
+      return window.IMPROVEMENTS.filter(function (item) { return decisions[item.id] === choice; })
+        .map(function (item) { return item.id; }).join(', ') || 'none';
+    }
+    var text = 'Keep: ' + ids('keep') + '\nSkip: ' + ids('skip');
+    navigator.clipboard.writeText(text).then(function () { alert('Copied:\n' + text); }, function () { prompt('Copy this:', text); });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
