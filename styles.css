@@ -207,12 +207,16 @@ a:hover {
 }
 
 .site-nav a:hover,
-.site-nav a[aria-current='page'] {
+.site-nav a[aria-current] {
   color: var(--ink-primary);
 }
 
-.site-nav a[aria-current='page'] {
+.site-nav a[aria-current] {
   box-shadow: inset 0 -2px 0 var(--wave-blue);
+}
+
+.site-nav .nav-download {
+  display: none;
 }
 
 .header-actions {
@@ -291,6 +295,11 @@ a:hover {
   color: var(--ink-primary);
   background: var(--bg-surface);
   transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: none;
 }
 
 .btn-compact {
@@ -1242,6 +1251,8 @@ html.js-motion .is-visible .draw-path {
 .docs-toc {
   position: sticky;
   top: calc(var(--header-height) + 28px);
+  max-height: calc(100vh - var(--header-height) - 56px);
+  overflow-y: auto;
 }
 
 .docs-toc-title {
@@ -1277,6 +1288,16 @@ html.js-motion .is-visible .draw-path {
   color: var(--wave-blue);
   font-weight: 600;
   border-left-color: var(--wave-blue);
+}
+
+.docs-toc ol ol {
+  border-left: 0;
+  margin-left: 12px;
+}
+
+.docs-toc ol ol a {
+  font-size: 0.82rem;
+  padding-block: 3px;
 }
 
 .docs-toc-mobile {
@@ -1362,6 +1383,7 @@ html.js-motion .is-visible .draw-path {
 }
 
 .docs-article h3 {
+  scroll-margin-top: calc(var(--header-height) + 28px);
   font-family: var(--font-display);
   font-size: 1.1875rem;
   font-weight: 700;
@@ -1468,6 +1490,54 @@ html.js-motion .is-visible .draw-path {
   color: var(--ink-primary);
   font-weight: 600;
   font-size: 0.85rem;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+.download-col.is-visitor-system {
+  background: var(--wave-tint);
+}
+
+.heading-anchor {
+  margin-left: 8px;
+  text-decoration: none;
+  opacity: 0;
+}
+
+h2:hover > .heading-anchor,
+h3:hover > .heading-anchor,
+.heading-anchor:focus {
+  opacity: 1;
+}
+
+.docs-code-block {
+  padding-right: 90px;
+}
+
+.docs-code-block .copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--bg-ink-elevated);
+}
+
+#cli .docs-table td:first-child code {
+  white-space: nowrap;
+}
+
+.docs-table tr.is-destructive td {
+  background: var(--source-tint);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  box-shadow: var(--shadow-frame);
 }
 
 /* Full-bordered callout (no one-sided bar) */
@@ -1682,6 +1752,31 @@ html.js-motion .is-visible .draw-path {
     display: inline-flex;
   }
 
+  .site-nav .nav-download {
+    display: block;
+  }
+
+  .preset-btn {
+    min-height: 44px;
+    padding-inline: 16px;
+  }
+
+  .engine-tab {
+    min-height: 44px;
+  }
+
+  .split-narrative > * {
+    min-width: 0;
+  }
+
+  .diagram-plate {
+    overflow-x: auto;
+  }
+
+  .diagram-plate svg {
+    min-width: 540px;
+  }
+
   .chamber-telemetry {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1733,5 +1828,31 @@ html.js-motion .is-visible .draw-path {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .docs-toc,
+  .docs-toc-mobile,
+  .back-to-top,
+  .copy-btn,
+  .heading-anchor {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+  }
+
+  .docs-grid {
+    display: block;
+  }
+
+  .docs-paper {
+    border: 0;
+    box-shadow: none;
   }
 }

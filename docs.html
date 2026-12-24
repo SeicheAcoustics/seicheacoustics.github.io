@@ -12,6 +12,12 @@
   <meta property="og:description" content="User guide for Seiche, the open-source room acoustics simulator.">
   <meta property="og:image" content="https://seicheacoustics.github.io/assets/Open-Graph-Image-Preview.png">
 
+  <meta property="og:image:alt" content="Seiche Acoustics social preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3f6fa">
+  <link rel="canonical" href="https://seicheacoustics.github.io/docs.html">
+  <link rel="icon" href="assets/logo-filled.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -25,12 +31,13 @@
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="index.html#workflow">Workflow</a>
+        <a href="index.html#workflow">Workspace</a>
+        <a href="index.html#engines">Engines</a>
         <a href="index.html#download">Download</a>
+        <a href="index.html#community">Open Source</a>
         <a href="docs.html" aria-current="page">Docs</a>
         <a href="https://github.com/SeicheAcoustics/Seiche" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://discord.gg/Q9ZtTcZZvH" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" class="nav-download" target="_blank" rel="noopener">Download latest release</a>
       </nav>
 
       <div class="header-actions">
@@ -67,14 +74,42 @@
         <div class="docs-toc-title">CONTENTS</div>
         <ol>
           <li><a href="#getting-started" class="is-active">Getting Started</a></li>
-          <li><a href="#workflow">Simulation Workflow</a></li>
+          <li><a href="#workflow">Simulation Workflow</a>
+            <ol>
+              <li><a href="#workflow-surfaces">Surfaces</a></li>
+              <li><a href="#workflow-points">Points</a></li>
+            </ol>
+          </li>
           <li><a href="#camera">Camera &amp; Navigation</a></li>
-          <li><a href="#panels">Panels</a></li>
+          <li><a href="#panels">Panels</a>
+            <ol>
+              <li><a href="#panels-library">Library</a></li>
+              <li><a href="#panels-properties">Properties</a></li>
+              <li><a href="#panels-assets">Assets</a></li>
+            </ol>
+          </li>
           <li><a href="#tools">Editing Tools</a></li>
-          <li><a href="#rendering">Rendering</a></li>
-          <li><a href="#settings">Settings</a></li>
+          <li><a href="#rendering">Rendering</a>
+            <ol>
+              <li><a href="#rendering-comparing-results">Comparing results</a></li>
+            </ol>
+          </li>
+          <li><a href="#settings">Settings</a>
+            <ol>
+              <li><a href="#settings-preferences">Preferences</a></li>
+              <li><a href="#settings-display">Display</a></li>
+              <li><a href="#settings-audio">Audio</a></li>
+              <li><a href="#settings-simulation">Simulation</a></li>
+              <li><a href="#settings-language">Language</a></li>
+              <li><a href="#settings-keyboard-shortcuts">Keyboard Shortcuts</a></li>
+            </ol>
+          </li>
           <li><a href="#shortcuts">Keyboard Shortcuts</a></li>
-          <li><a href="#cli">Command-Line Rendering</a></li>
+          <li><a href="#cli">Command-Line Rendering</a>
+            <ol>
+              <li><a href="#cli-output-files">Output files</a></li>
+            </ol>
+          </li>
           <li><a href="#help">Getting Help</a></li>
         </ol>
       </aside>
@@ -82,11 +117,12 @@
       <main class="docs-paper">
         <article class="docs-article">
           <h1>User Guide</h1>
-          <p class="docs-lead">Everything you need to go from a 3D mesh to a rendered, measurable room. Written for Seiche 1.1.0 (coming soon). On macOS, use <kbd>Cmd</kbd> wherever this guide says <kbd>Ctrl</kbd>.</p>
+          <p class="docs-lead">Everything you need to go from a 3D mesh to a rendered, measurable room. Written for <a href="https://github.com/SeicheAcoustics/Seiche/releases/tag/v1.1.0" target="_blank" rel="noopener">Seiche 1.1.0</a>. <span id="mac-modifier-note">On macOS, use <kbd>Cmd</kbd> wherever this guide says <kbd>Ctrl</kbd>.</span></p>
 
           <section id="getting-started">
             <h2>Getting Started</h2>
             <p>Download Seiche from the <a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" target="_blank" rel="noopener">latest release</a> and unzip it. The <code>materials</code> folder ships next to the app.</p>
+            <p>On Linux you also need <a href="https://doc.qt.io/qt-6/get-and-install-qt.html" target="_blank" rel="noopener">Qt 6</a> with the Multimedia module installed.</p>
             <p>To start a new project, press <kbd>Ctrl</kbd>+<kbd>N</kbd> or choose <em>File &rarr; New Project</em> and select a 3D mesh. Supported formats are <code>.stl</code> and <code>.obj</code>. Near-coincident vertices are welded on import, so meshes exported with tiny gaps still form closed surfaces.</p>
             <p>Work is saved as a <code>.room</code> file (<kbd>Ctrl</kbd>+<kbd>S</kbd>, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to save as). It stores the mesh, room scale, source and listener points, and surface materials. Reopen it with <kbd>Ctrl</kbd>+<kbd>O</kbd> or from <em>File &rarr; Recent Projects</em>.</p>
           </section>
@@ -94,9 +130,9 @@
           <section id="workflow">
             <h2>Simulation Workflow</h2>
             <p>Every project consists of <strong>surfaces</strong> and <strong>points</strong>.</p>
-            <h3>Surfaces</h3>
+            <h3 id="workflow-surfaces">Surfaces</h3>
             <p>Surfaces are the walls, floors and ceilings that reflect and absorb sound. Each surface can be given a <strong>material</strong>, which sets how much sound it absorbs per frequency band. Left-click a surface to select it; left-click empty space to clear the selection.</p>
-            <h3>Points</h3>
+            <h3 id="workflow-points">Points</h3>
             <p><strong>Sources</strong> act as speakers radiating in all directions. <strong>Listeners</strong> act as simulated heads with left and right ears, and an arrow shows which way each listener faces.</p>
             <ul>
               <li>Press <kbd>P</kbd> to cycle placement: off &rarr; add sources &rarr; add listeners &rarr; off. You can also use <em>Add Source</em> / <em>Add Listener</em> in the bottom toolbar; click the active button again to stop placing.</li>
@@ -119,17 +155,17 @@
           <section id="panels">
             <h2>Panels</h2>
             <p>Drag the splitter handles between panels to resize them.</p>
-            <h3>Library</h3>
+            <h3 id="panels-library">Library</h3>
             <p>The Library on the left holds sounds and materials. Click <em>Browse Folder</em> to choose the folder your audio files live in. Materials are <code>.mat</code> files loaded from the <code>materials</code> folder and shown as a tree that mirrors its sub-folders. Use the search bar to filter both lists.</p>
             <p>To apply an item, select a surface or source and double-click the material or sound. You can also drag a material straight onto a surface in the viewport.</p>
-            <h3>Properties</h3>
+            <h3 id="panels-properties">Properties</h3>
             <p>The Properties panel follows your selection:</p>
             <ul>
               <li><strong>Nothing selected:</strong> <em>Room Scale</em> resizes the room while keeping surfaces and points in proportion.</li>
               <li><strong>Point:</strong> name, type (source or listener), audio file and volume for sources, <em>Facing Direction</em> for listeners, and <em>Point Distance</em> from its surface.</li>
               <li><strong>Surface:</strong> material and texture, with a preview of the assigned material.</li>
             </ul>
-            <h3>Assets</h3>
+            <h3 id="panels-assets">Assets</h3>
             <p>The Assets panel lists everything in the scene. <strong>Surfaces</strong> appear as a tree, including any groups you create, and <strong>Sources</strong> and <strong>Listeners</strong> are listed by name. Click an entry to select it in the viewport. A search bar filters the list.</p>
           </section>
 
@@ -175,7 +211,7 @@
               </table>
             </div>
             <p>Renders go into the <strong>Simulation Queue</strong> (<em>View &rarr; Simulation Queue</em>), where you can track progress and use <em>Cancel Current</em> or <em>Cancel All</em>.</p>
-            <h3>Comparing results</h3>
+            <h3 id="rendering-comparing-results">Comparing results</h3>
             <p>When a batch finishes, Seiche offers to open the <strong>Comparison</strong> window for playback and A/B listening. It also shows acoustic metrics for each source-listener pair:</p>
             <ul>
               <li><strong>T20, T30:</strong> reverberation time extrapolated from the first 20/30 dB of decay.</li>
@@ -187,18 +223,18 @@
 
           <section id="settings">
             <h2>Settings</h2>
-            <h3>Preferences</h3>
+            <h3 id="settings-preferences">Preferences</h3>
             <p>Default folder for project files, auto-save on/off, and the auto-save interval in minutes.</p>
-            <h3>Display</h3>
+            <h3 id="settings-display">Display</h3>
             <ul>
               <li><em>Show measurement grid</em> and <em>Grid minor spacing</em>.</li>
               <li><em>Transparency alpha</em>: how see-through surfaces are in Transparency Mode (<kbd>T</kbd>).</li>
               <li><em>Point marker size</em>: size of source/listener markers (also affects how easy they are to click).</li>
               <li><em>Solid colors only</em>: draw surfaces in their material colors without textures.</li>
             </ul>
-            <h3>Audio</h3>
+            <h3 id="settings-audio">Audio</h3>
             <p>Output sample rate. Files are written as 16-bit PCM WAV.</p>
-            <h3>Simulation</h3>
+            <h3 id="settings-simulation">Simulation</h3>
             <p>Hover over any setting for a tooltip explaining it.</p>
             <ul>
               <li><em>Max ISM Order</em> (1&ndash;10, default 3): highest reflection order computed exactly by the image-source method. Higher is more accurate but much slower.</li>
@@ -207,9 +243,9 @@
               <li><em>Default Scattering</em> (0&ndash;1, default 0.1): how diffusely surfaces with no material reflect sound. 0 is mirror-like, 1 is fully diffuse.</li>
               <li><em>Enable air absorption</em> (default on): attenuates rays with the distance they travel through air.</li>
             </ul>
-            <h3>Language</h3>
+            <h3 id="settings-language">Language</h3>
             <p><em>Settings &rarr; Language</em> switches the interface between English and Simplified Chinese.</p>
-            <h3>Keyboard Shortcuts</h3>
+            <h3 id="settings-keyboard-shortcuts">Keyboard Shortcuts</h3>
             <p>Lists every shortcut (shortcuts are not currently customizable).</p>
           </section>
 
@@ -235,7 +271,7 @@
                   <tr><td><kbd>T</kbd></td><td>Toggle Transparency Mode</td></tr>
                   <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows</td><td>Move camera</td></tr>
                   <tr><td><kbd>R</kbd></td><td>Reset camera</td></tr>
-                  <tr><td><kbd>C</kbd></td><td>Clear <strong>all</strong> placed points</td></tr>
+                  <tr class="is-destructive"><td><kbd>C</kbd></td><td>Clear <strong>all</strong> placed points</td></tr>
                 </tbody>
               </table>
             </div>
@@ -250,6 +286,7 @@
             <p><code>SeicheCLI</code> is a headless renderer for <code>.room</code> files saved from the app. It is built alongside Seiche when compiling from source. It renders every source/listener pair without opening a window.</p>
             <div class="docs-code-block">
               <code>$ ./build/SeicheCLI --project my_room.room --output renders/my_room</code>
+              <button type="button" class="copy-btn" data-copy="./build/SeicheCLI --project my_room.room --output renders/my_room"><span>Copy</span></button>
             </div>
             <p>Relative paths inside a <code>.room</code> file (mesh, audio) are resolved against that file's folder. Every source needs an audio file, either its own or the project's default sound; otherwise the CLI exits with an error.</p>
             <div class="table-wrap">
@@ -276,7 +313,7 @@
               </table>
             </div>
             <p>Progress is printed to stdout, followed by <code>Output: &lt;dir&gt;</code> on success. Errors go to stderr with exit code <code>1</code>.</p>
-            <h3>Output files</h3>
+            <h3 id="cli-output-files">Output files</h3>
             <ul>
               <li><code>&lt;listener&gt;_from_&lt;source&gt;.wav</code>: each source as heard at each listener (stereo for <code>ray</code>, mono for DG).</li>
               <li><code>&lt;listener&gt;_mixed.wav</code>: all sources mixed at each listener (<code>ray</code> only).</li>
@@ -303,21 +340,19 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="assets/logo-text-color.svg" alt="Seiche Acoustics" style="height: 44px; width: auto;">
-          <p>Open-source room acoustics simulation from 3D design meshes. Built for architects, designers, acoustic engineers, and audio creators.</p>
+          <p>Open-source room acoustics simulation from 3D meshes.</p>
         </div>
 
         <div class="footer-col">
           <h3>Contacts</h3>
           <div class="footer-contacts">
             <div>
-              <strong>William (Zhiwen) Chen</strong><br>
-              <em>Co-Founder &amp; Designer</em><br>
+              <strong>William (Zhiwen) Chen</strong> · <em>Co-Founder &amp; Designer</em><br>
               <a href="mailto:willc@illinois.edu">willc@illinois.edu</a>
             </div>
             <div>
-              <strong>Evan M. Matthews</strong><br>
-              <em>Co-Founder &amp; Programmer</em><br>
-              <a href="mailto:ematth1@outlook.com">ematth1@outlook.com</a> &middot; <a href="https://ematth.dev" target="_blank" rel="noopener">ematth.dev</a>
+              <strong>Evan M. Matthews</strong> · <em>Co-Founder &amp; Programmer</em><br>
+              <a href="mailto:ematth1@outlook.com">ematth1@outlook.com</a> · <a href="https://ematth.dev" target="_blank" rel="noopener">ematth.dev</a>
             </div>
           </div>
         </div>
@@ -325,58 +360,64 @@
         <div class="footer-col">
           <h3>Resources</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" target="_blank" rel="noopener">Download Latest Release</a></li>
-            <li><a href="https://github.com/SeicheAcoustics/Seiche" target="_blank" rel="noopener">GitHub Repository</a></li>
-            <li><a href="https://discord.gg/Q9ZtTcZZvH" target="_blank" rel="noopener">Discord Community</a></li>
+            <li><a href="docs.html">User Guide &amp; CLI Docs</a></li>
+            <li><a href="https://github.com/SeicheAcoustics/Seiche/releases/latest" target="_blank" rel="noopener">Latest Release</a></li>
+            <li><a href="https://github.com/SeicheAcoustics/Seiche" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://discord.gg/Q9ZtTcZZvH" target="_blank" rel="noopener">Discord</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Seiche Acoustics. Open-source under the MIT License.</span>
+        <span>&copy; 2026 Seiche Acoustics · MIT License</span>
         <span>Inspired by <a href="https://github.com/LCAV/pyroomacoustics" target="_blank" rel="noopener">PyRoomAcoustics</a></span>
       </div>
     </div>
   </footer>
 
+  <button type="button" class="btn btn-secondary btn-compact back-to-top" id="back-to-top">&uarr; Top</button>
+
+  <script src="site.js"></script>
   <script>
     (function () {
-      var navToggle = document.getElementById('nav-toggle');
-      var siteNav = document.getElementById('site-nav');
-      if (navToggle && siteNav) {
-        navToggle.addEventListener('click', function () {
-          var open = siteNav.classList.toggle('is-open');
-          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        siteNav.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            siteNav.classList.remove('is-open');
-            navToggle.setAttribute('aria-expanded', 'false');
-          });
+      document.getElementById('back-to-top').addEventListener('click', function () {
+        window.scrollTo({ top: 0 });
+      });
+
+      // Close the phone contents drawer after choosing a section
+      var drawer = document.querySelector('.docs-toc-mobile');
+      drawer.addEventListener('click', function (event) {
+        if (event.target.closest('a')) drawer.open = false;
+      });
+
+      // "#" link beside each heading
+      document.querySelectorAll('.docs-article h2, .docs-article h3').forEach(function (heading) {
+        var anchorId = heading.id || heading.parentElement.id;
+        heading.insertAdjacentHTML('beforeend',
+          '<a class="heading-anchor" href="#' + anchorId + '" aria-label="Link to this section">#</a>');
+      });
+
+      // Mac visitors see Cmd in place of Ctrl
+      if (window.detectDesktopOperatingSystem() === 'macOS') {
+        document.getElementById('mac-modifier-note').remove();
+        document.querySelectorAll('.docs-article kbd').forEach(function (key) {
+          if (key.textContent === 'Ctrl') key.textContent = '\u2318 Cmd';
         });
       }
 
-      // Scroll-spy for left table of contents
-      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.docs-toc a'));
-      var sections = tocLinks
-        .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-        .filter(Boolean);
-
-      if ('IntersectionObserver' in window && sections.length) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              var id = '#' + entry.target.id;
-              tocLinks.forEach(function (a) {
-                a.classList.toggle('is-active', a.getAttribute('href') === id);
-              });
-            }
-          });
-        }, { rootMargin: '-96px 0px -65% 0px', threshold: 0 });
-
-        sections.forEach(function (sec) { observer.observe(sec); });
+      // Highlight the section being read in the contents rail
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.docs-toc > ol > li > a'));
+      function markCurrentSection() {
+        var current = tocLinks[0];
+        tocLinks.forEach(function (link) {
+          if (document.querySelector(link.getAttribute('href')).getBoundingClientRect().top < window.innerHeight * 0.35) current = link;
+        });
+        // The last section is too short to reach the threshold, so the page bottom selects it
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = tocLinks[tocLinks.length - 1];
+        tocLinks.forEach(function (link) { link.classList.toggle('is-active', link === current); });
       }
+      window.addEventListener('scroll', markCurrentSection, { passive: true });
+      markCurrentSection();
     })();
   </script>
 </body>
